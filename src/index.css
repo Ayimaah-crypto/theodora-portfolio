@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B0D12;
+    color: #F3F4F6;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@keyframes wheelIn {
+  0% { transform: translateX(-280px); opacity: 0; }
+  15% { opacity: 1; }
+  75% { transform: translateX(12px); }
+  90% { transform: translateX(-4px); }
+  100% { transform: translateX(0px); opacity: 1; }
+}
+
+@keyframes spinWheels {
+  0% { transform: rotate(0deg); }
+  75% { transform: rotate(740deg); }
+  90% { transform: rotate(715deg); }
+  100% { transform: rotate(720deg); }
+}
+
+@keyframes headlineFadeUp {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-wheel-in {
+  animation: wheelIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-spin-wheels {
+  animation: spinWheels 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-headline {
+  opacity: 0;
+  animation: headlineFadeUp 0.75s ease-out 0.95s forwards;
+}
+
+.animate-subtext {
+  opacity: 0;
+  animation: headlineFadeUp 0.75s ease-out 1.15s forwards;
+}
+
+.animate-cta {
+  opacity: 0;
+  animation: headlineFadeUp 0.75s ease-out 1.3s forwards;
+}
+
+.eq-1 { animation: eqBar 0.9s ease-in-out infinite; }
+.eq-2 { animation: eqBar 0.65s ease-in-out infinite 0.15s; }
+.eq-3 { animation: eqBar 1.1s ease-in-out infinite 0.3s; }
+.eq-4 { animation: eqBar 0.75s ease-in-out infinite 0.05s; }
