@@ -1,10 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Smartphone, Upload, Maximize2, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import {
+  Smartphone,
+  Upload,
+  Maximize2,
+  Volume2,
+  VolumeX,
+  Sparkles,
+  ExternalLink,
+} from 'lucide-react';
 import { SHORT_FORM_EDITS } from '../Data/portfolioData';
 
 const FILTERS = ['All Edits', 'TikTok & Reels', 'YouTube Shorts'];
 
-export default function ShortFormSection({ onSelectVideo }) {
+export default function ShortFormSection({ onSelectVideo = () => {} }) {
   const [activeFilter, setActiveFilter] = useState('All Edits');
   const [customVideos, setCustomVideos] = useState({});
   const [mutedMap, setMutedMap] = useState({});
@@ -54,7 +62,8 @@ export default function ShortFormSection({ onSelectVideo }) {
               Daily social edits for <strong className="text-gray-200">Eat4Me</strong> and
               repurposed vertical Shorts for{' '}
               <strong className="text-gray-200">The Locker Detectives</strong>. Click any phone
-              to expand with sound, or load your own MP4/MOV clips directly into a frame.
+              to expand with sound, open an external post, or load your own MP4/MOV clips
+              directly into a frame.
             </p>
           </div>
 
@@ -133,7 +142,7 @@ export default function ShortFormSection({ onSelectVideo }) {
                             {item.title}
                           </p>
                           <p className="mt-1 text-[11px] font-medium text-gray-300">
-                            Tap to preview or upload MP4
+                            Use the link below or upload MP4
                           </p>
                         </div>
 
@@ -161,7 +170,11 @@ export default function ShortFormSection({ onSelectVideo }) {
                           className="flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition hover:bg-black/85"
                           title={isMuted ? 'Unmute preview' : 'Mute preview'}
                         >
-                          {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                          {isMuted ? (
+                            <VolumeX className="h-3.5 w-3.5" />
+                          ) : (
+                            <Volume2 className="h-3.5 w-3.5" />
+                          )}
                         </button>
                       )}
                       <span
@@ -177,20 +190,36 @@ export default function ShortFormSection({ onSelectVideo }) {
                   <div className="mx-auto mt-2.5 h-1 w-24 rounded-full bg-white/25" />
                 </div>
 
-                {/* Caption & Local Clip Uploader Below Phone */}
+                {/* Caption, External Link & Local Clip Uploader Below Phone */}
                 <div className="mt-4 w-full max-w-[290px] text-left">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold text-[#FF8F6B]">{item.tag}</span>
-                    <label className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-medium text-gray-300 transition hover:border-white/25 hover:text-white">
-                      <Upload className="h-3 w-3" />
-                      <span>{customVideos[item.id] ? 'Change Clip' : 'Load Clip'}</span>
-                      <input
-                        type="file"
-                        accept="video/mp4,video/quicktime,video/webm"
-                        onChange={(e) => handleFileUpload(item.id, e)}
-                        className="hidden"
-                      />
-                    </label>
+
+                    <div className="flex items-center gap-1.5">
+                      {item.externalUrl && (
+                        <a
+                          href={item.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 rounded-md border border-[#FF6B4A]/35 bg-[#FF6B4A]/15 px-2 py-1 text-[11px] font-medium text-[#FF8F6B] transition hover:bg-[#FF6B4A]/25 hover:text-white"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          <span>Watch</span>
+                        </a>
+                      )}
+
+                      <label className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-medium text-gray-300 transition hover:border-white/25 hover:text-white">
+                        <Upload className="h-3 w-3" />
+                        <span>{customVideos[item.id] ? 'Change Clip' : 'Load Clip'}</span>
+                        <input
+                          type="file"
+                          accept="video/mp4,video/quicktime,video/webm"
+                          onChange={(e) => handleFileUpload(item.id, e)}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-gray-400">{item.roleNote}</p>
                 </div>

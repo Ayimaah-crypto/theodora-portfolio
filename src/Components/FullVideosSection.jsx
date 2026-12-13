@@ -11,7 +11,7 @@ function getYouTubeEmbedUrl(url) {
   return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : null;
 }
 
-export default function FullVideosSection({ onSelectVideo }) {
+export default function FullVideosSection({ onSelectVideo = () => {} }) {
   const [customVideos, setCustomVideos] = useState({});
 
   useEffect(() => {
@@ -55,6 +55,7 @@ export default function FullVideosSection({ onSelectVideo }) {
           {FULL_VIDEOS.map((video) => {
             const activeSrc = customVideos[video.id] || video.videoUrl;
             const youtubeEmbed = getYouTubeEmbedUrl(activeSrc);
+            const externalLink = video.watchUrl || getYouTubeEmbedUrl(video.watchUrl);
 
             return (
               <div
@@ -78,8 +79,25 @@ export default function FullVideosSection({ onSelectVideo }) {
                       playsInline
                       className="h-full w-full object-cover"
                     />
+                  ) : externalLink ? (
+                    <a
+                      href={externalLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#38BDF8]/15 via-[#131824] to-[#0B0D12] p-6 text-center transition"
+                    >
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/15 text-[#38BDF8] shadow-lg transition group-hover:scale-110">
+                        <ExternalLink className="h-7 w-7" />
+                      </div>
+                      <p className="mt-4 font-display text-base font-bold text-white">
+                        {video.title}
+                      </p>
+                      <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8]">
+                        <span>Watch on YouTube</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </p>
+                    </a>
                   ) : (
-                    /* Clickable Preview Placeholder Until YouTube URL or MP4 Is Added */
                     <div
                       onClick={() => onSelectVideo({ ...video, videoUrl: activeSrc })}
                       className="flex h-full w-full cursor-pointer flex-col items-center justify-center bg-gradient-to-br from-[#38BDF8]/15 via-[#131824] to-[#0B0D12] p-6 text-center"
@@ -91,8 +109,7 @@ export default function FullVideosSection({ onSelectVideo }) {
                         {video.title}
                       </p>
                       <p className="mt-1 text-xs text-gray-400">
-                        Add a YouTube link in <code className="text-gray-300">portfolioData.js</code>{' '}
-                        or load a local video below
+                        Load a local video below to preview
                       </p>
                     </div>
                   )}
@@ -122,6 +139,18 @@ export default function FullVideosSection({ onSelectVideo }) {
                           <Maximize2 className="h-3 w-3" />
                           <span>Expand</span>
                         </button>
+                      )}
+
+                      {video.watchUrl && !activeSrc && (
+                        <a
+                          href={video.watchUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 text-xs font-medium text-[#38BDF8] transition hover:bg-[#38BDF8]/20"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          <span>YouTube</span>
+                        </a>
                       )}
 
                       {youtubeEmbed && (
